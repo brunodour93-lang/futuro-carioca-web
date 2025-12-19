@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuro Carioca | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e6f7ff 0%, #ffffff 100%);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 2.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100%;
+            z-index: 100;
+        }
+
+        .sidebar .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            margin-bottom: 3rem;
+            padding-left: 1rem;
+        }
+
+        .sidebar .logo span {
+            color: var(--secondary-blue);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.8rem;
+        }
+
+        .sidebar-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 1rem;
+            display: block;
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        .sidebar-menu a:hover {
+            background: rgba(0, 170, 255, 0.1);
+            color: var(--primary-blue);
+            transform: translateX(5px);
+        }
+
+        .sidebar-menu a.active {
+            background: var(--primary-blue);
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 86, 179, 0.2);
+        }
+
+        .logout-link {
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            padding-top: 1.5rem;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 280px;
+            flex-grow: 1;
+            padding: 4rem;
+        }
+
+        .welcome-header {
+            margin-bottom: 3rem;
+        }
+
+        .welcome-header h1 {
+            font-size: 2.5rem;
+            color: var(--dark-blue);
+        }
+
+        .welcome-header h1 span {
+            color: var(--secondary-blue);
+        }
+
+        /* DASHBOARD GRID */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .glass-card h3 {
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+        }
+
+        .glass-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 968px) {
+            .sidebar {
+                width: 80px;
+                padding: 2rem 0.5rem;
+            }
+
+            .sidebar .logo,
+            .sidebar-menu span {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 80px;
+                padding: 2rem;
+            }
+
+            .welcome-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            Futuro<span>Carioca</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active">🏠 <span>Página Inicial</span></a></li>
+            <li><a href="#projetos">📁 <span>Meus Projetos</span></a></li>
+            <li><a href="#perfil">👤 <span>Perfil</span></a></li>
+        </ul>
+        <div class="sidebar-menu logout-link">
+            <a href="javascript:void(0)" onclick="handleLogout()">🚪 <span>Sair</span></a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="welcome-header animate-up">
+            <h1 id="welcome-msg">Carregando...</h1>
+            <p>Seja bem-vindo ao portal de inovação do Rio.</p>
+        </div>
+
+        <div class="dashboard-grid animate-up delay-1">
+            <div class="glass-card">
+                <span class="icon">🚀</span>
+                <h3>Meus Projetos</h3>
+                <p>Gerencie suas iniciativas e acompanhe o progresso de cada uma.</p>
+            </div>
+
+            <div class="glass-card">
+                <span class="icon">⚙️</span>
+                <h3>Configurações</h3>
+                <p>Personalize sua conta e ajuste suas preferências de notificação.</p>
+            </div>
+
+            <div class="glass-card">
+                <span class="icon">📊</span>
+                <h3>Impacto Social</h3>
+                <p>Veja os dados reais de como suas ações estão mudando a cidade.</p>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCMCxI2E3JzV7vmmDRfqw93HBaN4kpA9XY",
+            authDomain: "futurocarioca-e3e86.firebaseapp.com",
+            projectId: "futurocarioca-e3e86",
+            storageBucket: "futurocarioca-e3e86.firebasestorage.app",
+            messagingSenderId: "611142616622",
+            appId: "1:611142616622:web:39ec7b2b0963cc07cac1bf"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // Access functions globally
+        window.handleLogout = async () => {
+            try {
+                await signOut(auth);
+                window.location.href = 'index.html';
+            } catch (error) {
+                console.error("Erro no logout:", error);
+            }
+        };
+
+        // Auth Logic
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                console.log("Usuário autenticado:", user.uid);
+
+                // Get name from Firestore
+                const userDoc = await getDoc(doc(db, "usuarios", user.uid));
+                if (userDoc.exists()) {
+                    const userData = userDoc.data();
+                    document.getElementById('welcome-msg').innerHTML = `Olá <span>${userData.nome}</span>!`;
+                } else {
+                    document.getElementById('welcome-msg').innerHTML = `Olá <span>Explorador</span>!`;
+                }
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

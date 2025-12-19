@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuro Carioca | Transformando o Amanhã</title>
+    <meta name="description"
+        content="Futuro Carioca - Iniciativa para transformar o futuro do Rio de Janeiro através de tecnologia e educação.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-text">Futuro<span>Carioca</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="javascript:void(0)" class="btn-primary" onclick="openModal('login')">Faça Parte</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 class="animate-up">O Futuro do Rio <br>Começa <span>Agora</span>.</h1>
+                <p class="animate-up delay-1">Transformando a realidade carioca através da educação, tecnologia e
+                    sustentabilidade. Junte-se a nós nessa jornada.</p>
+                <div class="hero-btns animate-up delay-2">
+                    <a href="javascript:void(0)" class="btn-primary" onclick="openModal('register')">Ver Projetos</a>
+                    <a href="#sobre" class="btn-secondary">Saiba Mais</a>
+                </div>
+            </div>
+            <div class="hero-visual animate-fade">
+                <div class="floating-card c1">🚀 Inovação</div>
+                <div class="floating-card c2">📚 Educação</div>
+                <div class="floating-card c3">🏙️ Urbanismo</div>
+            </div>
+        </section>
+
+        <section id="sobre" class="features">
+            <div class="section-header">
+                <h2>Nossos Pilares</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">💻</div>
+                    <h3>Tecnologia</h3>
+                    <p>Incentivando a inclusão digital e o desenvolvimento de soluções locais.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🌱</div>
+                    <h3>Sustentabilidade</h3>
+                    <p>Projetos focados em um Rio de Janeiro mais verde e consciente.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🤝</div>
+                    <h3>Comunidade</h3>
+                    <p>Fortalecendo os laços comunitários e o impacto social direto.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- AUTH MODAL -->
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal-content glass">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form active">
+                <h2>Bem-vindo de <span>Volta</span></h2>
+                <p>Entre com sua conta para continuar.</p>
+                <form onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label>E-mail</label>
+                        <input type="email" id="login-email" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Senha</label>
+                        <input type="password" id="login-senha" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-primary w-100">Entrar</button>
+                </form>
+                <p class="switch-text">Não tem uma conta? <a href="javascript:void(0)"
+                        onclick="switchForm('register')">Cadastre-se</a></p>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-form" class="auth-form">
+                <h2>Criar <span>Conta</span></h2>
+                <p>Junte-se à revolução carioca.</p>
+                <form id="form-registro" onsubmit="handleRegister(event)">
+                    <div class="input-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="reg-nome" placeholder="Seu Nome" required>
+                    </div>
+                    <div class="input-group">
+                        <label>E-mail</label>
+                        <input type="email" id="reg-email" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Senha</label>
+                        <input type="password" id="reg-senha" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-primary w-100">Cadastrar</button>
+                </form>
+                <p class="switch-text">Já tem uma conta? <a href="javascript:void(0)"
+                        onclick="switchForm('login')">Entrar</a></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Futuro Carioca. Todos os direitos reservados.</p>
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCMCxI2E3JzV7vmmDRfqw93HBaN4kpA9XY",
+            authDomain: "futurocarioca-e3e86.firebaseapp.com",
+            projectId: "futurocarioca-e3e86",
+            storageBucket: "futurocarioca-e3e86.firebasestorage.app",
+            messagingSenderId: "611142616622",
+            appId: "1:611142616622:web:39ec7b2b0963cc07cac1bf"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // Core UI Functions
+        window.openModal = function (type) {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.add('active');
+            window.switchForm(type);
+        }
+
+        window.closeModal = function () {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.remove('active');
+        }
+
+        window.switchForm = function (type) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+
+            if (type === 'login') {
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+            } else {
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+            }
+        }
+
+        // Login Logic with Firebase Auth
+        window.handleLogin = async function (event) {
+            event.preventDefault();
+
+            const email = document.getElementById('login-email').value;
+            const senha = document.getElementById('login-senha').value;
+
+            try {
+                const userCredential = await signInWithEmailAndPassword(auth, email, senha);
+                console.log("Login bem-sucedido:", userCredential.user.uid);
+                alert('Login bem-sucedido! Redirecionando...');
+                window.location.href = 'dashboard.html';
+            } catch (error) {
+                console.error("Erro ao fazer login: ", error);
+                alert('E-mail ou senha incorretos.');
+            }
+        }
+
+        // Registration Logic with Firebase Auth
+        window.handleRegister = async function (event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('reg-nome').value;
+            const email = document.getElementById('reg-email').value;
+            const senha = document.getElementById('reg-senha').value;
+
+            try {
+                // 1. Create user in Firebase Auth
+                const userCredential = await createUserWithEmailAndPassword(auth, email, senha);
+                const user = userCredential.user;
+
+                // 2. Save additional data in Firestore by UID
+                await setDoc(doc(db, "usuarios", user.uid), {
+                    nome: nome,
+                    email: email,
+                    createdAt: new Date().toISOString()
+                });
+
+                alert('Cadastro realizado com sucesso! 🚀');
+                document.getElementById('form-registro').reset();
+                window.closeModal();
+                window.location.href = 'dashboard.html';
+            } catch (error) {
+                console.error("Erro no cadastro:", error);
+                alert('Erro ao realizar cadastro: ' + error.message);
+            }
+        }
+
+        // Close on overlay click
+        window.onclick = function (event) {
+            const modal = document.getElementById('auth-modal');
+            if (event.target == modal) {
+                window.closeModal();
+            }
+        }
+    </script>
+</body>
+
+</html>
